@@ -112,7 +112,7 @@ function computeSubjectPositions(rows, subjectKey) {
   return map;
 }
 
-}
+
 
 function computeClassResults(examId, className) {
   const classLearners = db.learners.filter((l) => l.className === className);
