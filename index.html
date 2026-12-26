@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f2342" />
+  <title>Elite Junior School–Nyero | ARMS</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Top Header -->
+  <header class="app-header">
+    <div class="brand">
+      <h1>Elite Junior School–Nyero</h1>
+      <p class="motto">We Light the Way. • Offline Results System</p>
+    </div>
+    <div class="header-meta" id="active-context-badge">No Exam Selected</div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="app-main">
+
+    <!-- 1. OVERVIEW DASHBOARD -->
+    <section id="view-dashboard" class="view active">
+      <h2 class="section-title">Overview Dashboard</h2>
+      <div class="kpi-grid">
+        <div class="card kpi">
+          <span class="kpi-label">Total Learners</span>
+          <strong class="kpi-value" id="kpi-learners">0</strong>
+        </div>
+        <div class="card kpi">
+          <span class="kpi-label">Examinations</span>
+          <strong class="kpi-value" id="kpi-exams">0</strong>
+        </div>
+        <div class="card kpi">
+          <span class="kpi-label">Classes</span>
+          <strong class="kpi-value" id="kpi-classes">4</strong>
+          <span class="kpi-sub">P4, P5, P6, P7</span>
+        </div>
+        <div class="card kpi">
+          <span class="kpi-label">Div 1 (Active Exam)</span>
+          <strong class="kpi-value" id="kpi-div1">0</strong>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Quick Start</h3>
+        <div class="quick-actions">
+          <button class="btn btn-primary" data-goto="marks">Enter Marks</button>
+          <button class="btn btn-gold" data-goto="results">View Results</button>
+          <button class="btn btn-outline" data-goto="learners">Add Learners</button>
+          <button class="btn btn-outline" data-goto="exams">Manage Exams</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Active Grading Rules</h3>
+        <p class="muted-text">
+          <strong>P4–P6:</strong> 90–100 D1, 80–89 D2, 70–79 C3, 60–69 C4, 55–59 C5, 50–54 C6, 45–49 P7, 31–44 P8, 0–30 F9.<br />
+          <strong>P7:</strong> 95–100 D1, 80–94 D2, 70–79 C3, 60–69 C4, 55–59 C5, 50–54 C6, 45–49 P7, 31–44 P8, 0–30 F9.<br />
+          <strong>Divisions (School PLE-style Rule):</strong> 4–12 Div 1 | 13–23 Div 2 | 24–29 Div 3 | 30–34 Div 4 | 35–36 U | Incomplete = <strong>Div X</strong>.
+        </p>
+      </div>
+    </section>
+
+    <!-- 2. LEARNERS -->
+    <section id="view-learners" class="view">
+      <h2 class="section-title">Learners</h2>
+      <div class="card">
+        <form id="form-learner" class="form-grid">
+          <input type="text" id="learner-name" placeholder="Full Name" required />
+          <select id="learner-class" required>
+            <option value="P4">P4</option>
+            <option value="P5">P5</option>
+            <option value="P6">P6</option>
+            <option value="P7">P7</option>
+          </select>
+          <select id="learner-gender">
+            <option value="M">Male</option>
+            <option value="F">Female</option>
+          </select>
+          <button type="submit" class="btn btn-primary">Add Learner</button>
+        </form>
+        <p id="learner-error" class="error-msg"></p>
+      </div>
+
+      <div class="card">
+        <div class="toolbar">
+          <input type="text" id="learner-search" placeholder="Search learner..." />
+          <select id="learner-filter-class">
+            <option value="ALL">All Classes</option>
+            <option value="P4">P4</option>
+            <option value="P5">P5</option>
+            <option value="P6">P6</option>
+            <option value="P7">P7</option>
+          </select>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Learner Name</th>
+                <th>Class</th>
+                <th>Gender</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="learners-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. EXAMINATIONS -->
+    <section id="view-exams" class="view">
+      <h2 class="section-title">Examinations</h2>
+      <div class="card">
+        <form id="form-exam" class="form-grid">
+          <input type="number" id="exam-year" value="2026" min="2020" max="2040" required />
+          <input type="text" id="exam-name" placeholder="e.g., Midterm Exam" required />
+          <button type="submit" class="btn btn-primary">Create Exam</button>
+        </form>
+        <p id="exam-error" class="error-msg"></p>
+      </div>
+
+      <div class="card">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Year</th>
+                <th>Examination Name</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="exams-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. MARKS ENTRY -->
+    <section id="view-marks" class="view">
+      <h2 class="section-title">Raw Marks Entry</h2>
+      <div class="card">
+        <div class="toolbar">
+          <select id="marks-exam-select"></select>
+          <select id="marks-class-select">
+            <option value="P4">P4</option>
+            <option value="P5">P5</option>
+            <option value="P6">P6</option>
+            <option value="P7">P7</option>
+          </select>
+          <select id="marks-subject-select">
+            <option value="eng">English</option>
+            <option value="math">Mathematics</option>
+            <option value="sci">Science</option>
+            <option value="sst">SST with RE</option>
+          </select>
+        </div>
+        <p class="muted-text">Enter 0–100, or leave blank (displays as <strong>-</strong> for not sat / absent). Changes save &amp; recalculate immediately.</p>
+      </div>
+
+      <div class="card">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Learner Name</th>
+                <th>Raw Mark (0–100)</th>
+                <th>Grade</th>
+                <th>Pos</th>
+              </tr>
+            </thead>
+            <tbody id="marks-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. RESULTS & RANKING -->
+    <section id="view-results" class="view">
+      <h2 class="section-title">Results &amp; Ranking</h2>
+      <div class="card">
+        <div class="toolbar">
+          <select id="results-exam-select"></select>
+          <select id="results-class-select">
+            <option value="P4">P4</option>
+            <option value="P5">P5</option>
+            <option value="P6">P6</option>
+            <option value="P7">P7</option>
+          </select>
+          <select id="results-sort-select">
+            <option value="rank">Sort: Class Position</option>
+            <option value="name">Sort: Alphabetical</option>
+            <option value="total">Sort: Total Marks</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Pos</th>
+                <th>Learner Name</th>
+                <th>ENG</th>
+                <th>MATH</th>
+                <th>SCI</th>
+                <th>SST</th>
+                <th>Total</th>
+                <th>Agg</th>
+                <th>Div</th>
+              </tr>
+            </thead>
+            <tbody id="results-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. ANALYTICS -->
+    <section id="view-analytics" class="view">
+      <h2 class="section-title">Class Analytics</h2>
+      <div class="card">
+        <div class="toolbar">
+          <select id="analytics-exam-select"></select>
+          <select id="analytics-class-select">
+            <option value="P4">P4</option>
+            <option value="P5">P5</option>
+            <option value="P6">P6</option>
+            <option value="P7">P7</option>
+          </select>
+        </div>
+        <div id="analytics-summary" class="kpi-grid"></div>
+        <div class="table-wrap" style="margin-top: 12px;">
+          <table>
+            <thead>
+              <tr>
+                <th>Subject</th>
+                <th>Sat</th>
+                <th>Average</th>
+                <th>Highest</th>
+                <th>Lowest</th>
+              </tr>
+            </thead>
+            <tbody id="analytics-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. SETTINGS & BACKUP -->
+    <section id="view-settings" class="view">
+      <h2 class="section-title">Settings, Backup &amp; History</h2>
+      <div class="card">
+        <h3>Offline Data Protection</h3>
+        <p class="muted-text" style="margin-bottom: 10px;">
+          All records are saved automatically on this device. Export a backup file regularly for safekeeping.
+        </p>
+        <div class="quick-actions">
+          <button class="btn btn-primary" id="btn-export-backup">Export Backup (.json)</button>
+          <label class="btn btn-outline" for="input-import-backup">Restore Backup</label>
+          <input type="file" id="input-import-backup" accept=".json" style="display:none;" />
+          <button class="btn btn-danger" id="btn-clear-all">Reset All Data</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Recent Edit History</h3>
+        <div id="audit-log" class="audit-list"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-view="dashboard">Home</button>
+    <button class="nav-btn" data-view="learners">Learners</button>
+    <button class="nav-btn" data-view="exams">Exams</button>
+    <button class="nav-btn" data-view="marks">Marks</button>
+    <button class="nav-btn" data-view="results">Results</button>
+    <button class="nav-btn" data-view="analytics">Stats</button>
+    <button class="nav-btn" data-view="settings">Backup</button>
+  </nav>
+
+  <script src="script.js"></script>
+</body>
+</html>
