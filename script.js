@@ -99,13 +99,19 @@ function getDivision(agg) {
 }
 
 function computeSubjectPositions(rows, subjectKey) {
-  const validScores = [...new Set(
-    rows.map((r) => r.marks[subjectKey]).filter((v) => v !== null && v !== undefined)
-  )].sort((a, b) => b - a);
+  const validScores = [
+    ...new Set(
+      rows
+        .map((r) => r.marks[subjectKey])
+        .filter((v) => v !== null && v !== undefined)
+    ),
+  ].sort((a, b) => b - a);
 
   const map = new Map();
   validScores.forEach((score, idx) => map.set(score, idx + 1));
   return map;
+}
+
 }
 
 function computeClassResults(examId, className) {
